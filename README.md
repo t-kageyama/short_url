@@ -23,11 +23,14 @@ chmod 600 token.json
 ./short_url.pl -t token.json -u 'https://example.org/?a=1&b=2' -v
 ./short_url.pl -h
 ./short_url.pl --help
+./short_url.pl -?
 ```
 
-Pass the JSON file with `-t` and the URL with `-u`. Quote the URL to protect
-shell metacharacters. Optional `-v` writes progress to stderr.
-`-h` or `--help` shows help without reading credentials or contacting Bitly.
+Use `-t` to specify the JSON file and `-u` to specify the URL to shorten. Quote the URL to prevent the shell from interpreting special characters.
+Use `-v` to show progress on standard error.
+
+Use `-?`, `-h`, or `--help` to show help without reading the token or contacting Bitly.
+Some shells may expand `-?` as a wildcard. If that happens, use `-h` or `--help`.
 
 Success writes only the short URL and a newline to stdout and exits with 0.
 Errors go to stderr with a nonzero exit status and empty stdout.

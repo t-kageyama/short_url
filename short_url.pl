@@ -12,17 +12,21 @@ use JSON::PP qw(encode_json decode_json);
 use HTTP::Request;
 use LWP::UserAgent;
 
-if (grep { $_ eq '-h' || $_ eq '--help' } @ARGV) {
+if (grep { $_ eq '-h' || $_ eq '--help' || $_ eq '-?' } @ARGV) {
     print <<'HELP';
 Usage:
     short_url.pl -t <token_file> -u <url> [-v]
     short_url.pl -h
     short_url.pl --help
+    short_url.pl -?
 
     -t  Read the Bitly access token from a JSON file.
     -u  Shorten the specified HTTP or HTTPS URL.
     -v  Show progress on standard error.
-    -h, --help  Show this help and exit.
+    -h, --help, -?  Show this help and exit.
+
+Some shells expand an unquoted -? as a wildcard.
+Use -h or --help, or quote the option as '-?'.
 HELP
     exit 0;
 }
